@@ -1,0 +1,15 @@
+**/.env
+**/.env.*
+!**/.env.example
+
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite3
+backend/media/
+node_modules/
+.next/
+dist/
+build/

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team — IT club</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('it-club-theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-cyan" aria-hidden="true"></div>
+  <div class="glow glow-purple" aria-hidden="true"></div>
+
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/logo.jpeg" alt="IT club Logo" class="brand-logo" />
+        </span>
+        <span>IT club</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="programs.html">Code Lab</a></li>
+        <li><a href="team.html" class="active">Team</a></li>
+        <li><a href="donations.html">Donations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="join.html" class="btn btn-gradient btn-sm">Become a Member</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <h1>Full IT club Team (17 Members)</h1>
+      <p>Meet the dedicated students leading technology, events, sponsorships, and innovation at IT club.</p>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <h2>All Members</h2>
+        <div class="team-controls">
+          <div class="role-dropdown" id="roleDropdown">
+            <button type="button" class="role-dropdown-btn" id="roleDropdownBtn" aria-expanded="false">
+              <span id="roleDropdownLabel">All (17)</span>
+              <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="role-dropdown-menu" id="roleDropdownMenu" role="listbox"></div>
+          </div>
+          <button type="button" class="btn btn-gradient btn-sm" id="openAddMemberBtn">+ Add Member / Role</button>
+        </div>
+      </div>
+
+      <div class="team-grid" id="fullTeamGrid">
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/deepshan-bhatta.jpeg" alt="Deepshan Bhatta" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Deepshan Bhatta</h3>
+          <span class="team-role">President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/christina-poudel.jpeg" alt="Christina Boudel" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Christina Boudel</h3>
+          <span class="team-role">Vice President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/sarbesh-mishra.jpeg" alt="Sarbesh Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Sarbesh Mishra</h3>
+          <span class="team-role">Vice President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/nirbhick-bhandari.jpeg" alt="Nirbhick Bhandari" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Nirbhick Bhandari</h3>
+          <span class="team-role">Executive Head • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/sakun-senchury.jpeg" alt="Sakun Senchury" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Sakun Senchury</h3>
+          <span class="team-role">Executive Head • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/sonu-mishra.jpeg" alt="Sonu Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Sonu Mishra</h3>
+          <span class="team-role">Secretary • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/aayush-adhikari.jpeg" alt="Aayush Adhikari" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Aayush Adhikari</h3>
+          <span class="team-role">Sponsor Director • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/yogesh-magar.jpeg" alt="Yogesh Magar" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Yogesh Magar</h3>
+          <span class="team-role">Program Incharge • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/rihanna-upreti.jpeg" alt="Rihanna Upreti" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Rihanna Upreti</h3>
+          <span class="team-role">Program Incharge • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/kailash-sharma.jpeg" alt="Kailash Sharma" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Kailash Sharma</h3>
+          <span class="team-role">Program Incharge • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Tech">
+          <div class="team-photo-wrap">
+            <img src="assets/team/pragyan-adhikari.jpeg" alt="Pragyan Adhikari" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Pragyan Adhikari</h3>
+          <span class="team-role">IT Head • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Tech">
+          <div class="team-photo-wrap">
+            <img src="assets/team/rojan-basnet.jpeg" alt="Rojan Basnet" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Rojan Basnet</h3>
+          <span class="team-role">IT Head • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/durga-paudel.jpeg" alt="Durga Paudel" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Durga Paudel</h3>
+          <span class="team-role">Treasurer • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Advisor">
+          <div class="team-photo-wrap">
+            <img src="assets/team/ridip-karki.jpeg" alt="Ridip Karki" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Ridip Karki</h3>
+          <span class="team-role">Advisor • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Advisor">
+          <div class="team-photo-wrap">
+            <img src="assets/team/rishikesh-paudel.jpeg" alt="Rishikesh Paudel" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Rishikesh Paudel</h3>
+          <span class="team-role">Advisor • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Advisor">
+          <div class="team-photo-wrap">
+            <img src="assets/team/pranav-yadav.jpeg" alt="Pranav Yadav" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Pranav Yadav</h3>
+          <span class="team-role">Advisor • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+        <article class="team-card" data-group="Creative">
+          <div class="team-photo-wrap">
+            <img src="assets/team/smriti-acharya.jpeg" alt="Smriti Acharya" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Smriti Acharya</h3>
+          <span class="team-role">Content Creator • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container"><div class="footer-inner"><p>© 2026 IT Club · Built by <a class="creator-link" href="https://www.instagram.com/aadi_32121/" target="_blank" rel="noopener noreferrer">Aaditya Kumar Pandey</a></p></div></footer>
+
+  <!-- Event Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="registerModalTitle">Register for Event</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form class="modal-form" id="registerForm">
+        <input type="hidden" id="registerEventName" name="event" />
+        <label>Full Name
+          <input name="name" type="text" required maxlength="160" placeholder="Your full name" />
+        </label>
+        <label>Email Address
+          <input name="email" type="email" required placeholder="you@college.edu" />
+        </label>
+        <label>Class
+          <input name="class_name" type="text" required maxlength="80" placeholder="e.g. Class 11 / Bachelor" />
+        </label>
+        <label>Section
+          <input name="section" type="text" required maxlength="40" placeholder="e.g. A" />
+        </label>
+        <label>Stream
+          <select name="stream" required>
+            <option value="" disabled selected>Select your stream</option>
+            <option value="Science">Science</option>
+            <option value="Management">Management</option>
+            <option value="Law">Law</option>
+            <option value="Humanities">Humanities</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-gradient full-width confirm-registration">Confirm Registration</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Add Member / Custom Role Modal -->
+  <div class="modal-backdrop" id="addMemberModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Member &amp; Role</h3>
+        <button class="modal-close" data-close-member-modal>&times;</button>
+      </div>
+      <form class="modal-form" id="addMemberForm">
+        <label>Member Name *
+          <input type="text" id="newMemberName" required placeholder="e.g. Aarav Sharma" />
+        </label>
+        <label>Role / Designation *
+          <input type="text" id="newMemberRole" list="roleSuggestions" required placeholder="e.g. President, Treasurer, Executive Member" />
+          <datalist id="roleSuggestions">
+            <option value="President"></option>
+            <option value="Vice President"></option>
+            <option value="Secretary"></option>
+            <option value="Treasurer"></option>
+            <option value="Executive Member"></option>
+            <option value="IT Head"></option>
+            <option value="Advisor"></option>
+          </datalist>
+        </label>
+        <label>Group / Filter Category (Optional)
+          <input type="text" id="newMemberGroup" placeholder="Auto-uses Role if left blank" />
+        </label>
+        <button type="submit" class="btn btn-gradient full-width">Add &amp; Show in Filter</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="memberModal" aria-hidden="true"><div class="modal member-modal"><button class="modal-close member-close" data-close-member aria-label="Close">×</button><div id="memberModalContent"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

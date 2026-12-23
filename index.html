@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT club — Building the Next Generation of Builders</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('it-club-theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-cyan" aria-hidden="true"></div>
+  <div class="glow glow-purple" aria-hidden="true"></div>
+
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/logo.jpeg" alt="IT club Logo" class="brand-logo" />
+        </span>
+        <span>IT club</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="programs.html">Code Lab</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="donations.html">Donations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="join.html" class="btn btn-gradient btn-sm">Become a Member</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1 class="hero-title">
+        BUILDING THE NEXT<br />
+        GENERATION OF BUILDERS.
+      </h1>
+      <p class="hero-subtitle">
+        The Premier IT &amp; Software Development Club • Building Real-World Tech &amp; Community
+      </p>
+
+      <div class="badge-row">
+        <a class="dev-badge interactive-badge" href="community.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          Interactive Developer Community ↗
+        </a>
+        <button class="dev-badge mono terminal-trigger" type="button">&gt;_ Terminal-inspired UI</button>
+      </div>
+
+      <div class="hero-cta">
+        <a href="join.html" class="btn btn-gradient btn-lg">Join the Club</a>
+        <a href="events.html" class="btn btn-dark btn-lg">Upcoming Events</a>
+      </div>
+    </section>
+
+    <!-- Bento Grid Showcase -->
+    <section class="bento-section container">
+      <div class="bento-grid">
+        <article class="bento-card clickable-card" role="link" tabindex="0" data-href="team.html" aria-label="Explore active members">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Active Members</div>
+          <div class="avatar-row">
+            <div class="avatars">
+              <span class="avatar" style="background:#38bdf8">DB</span>
+              <span class="avatar" style="background:#8b5cf6">CB</span>
+              <span class="avatar" style="background:#10b981">SM</span>
+              <span class="avatar" style="background:#f59e0b">NB</span>
+              <span class="avatar more">+17</span>
+            </div>
+            <span class="live-dot"><i></i> Active team</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-featured">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <span class="pill-tag">Event</span>
+          </div>
+          <h3 class="card-title">HACK-ATHON 2026:<br />Code the Future</h3>
+          <div class="countdown-row">
+            <div class="countdown" id="countdown">
+              <div><span id="days">04</span><small>Days</small></div>
+              <span class="colon">:</span>
+              <div><span id="hours">12</span><small>Hrs</small></div>
+              <span class="colon">:</span>
+              <div><span id="mins">30</span><small>Min</small></div>
+            </div>
+            <button class="btn btn-gradient btn-register-prominent" data-register-event="HACK-ATHON 2026: Code the Future">Register Now</button>
+          </div>
+        </article>
+
+        <article class="bento-card clickable-card" role="link" tabindex="0" data-href="projects.html#labs" aria-label="Explore Tech Stacks and Labs">
+          <h3 class="card-title-sm">Tech Stacks &amp; Labs</h3>
+          <p class="card-desc">Building scalable, production-grade apps with modern frameworks and cloud-native tooling.</p>
+          <div class="stack-grid">
+            <div class="stack-item"><span class="stack-icon cyan">⚛</span><span>React</span></div>
+            <div class="stack-item"><span class="stack-icon orange">🦀</span><span>Rust</span></div>
+            <div class="stack-item"><span class="stack-icon yellow">🐍</span><span>Python</span></div>
+            <div class="stack-item"><span class="stack-icon purple">{ }</span><span>Web3</span></div>
+            <div class="stack-item"><span class="stack-icon green">◈</span><span>AI/ML</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Team Preview (Only 5 Members on Home) -->
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          
+          <h2>Meet Our Core Team</h2>
+        </div>
+        <a href="team.html" class="btn btn-dark btn-sm">View All 17 Members →</a>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/deepshan-bhatta.jpeg" alt="Deepshan Bhatta" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Deepshan Bhatta</h3>
+          <span class="team-role">President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/christina-poudel.jpeg" alt="Christina Poudel" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Christina Boudel</h3>
+          <span class="team-role">Vice President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/sarbesh-mishra.jpeg" alt="Sarbesh Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Sarbesh Mishra</h3>
+          <span class="team-role">Vice President • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+
+        <article class="team-card" data-group="Executive">
+          <div class="team-photo-wrap">
+            <img src="assets/team/aayush-adhikari.jpeg" alt="Aayush Adhikari" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Aayush Adhikari</h3>
+          <span class="team-role">Sponsor Director • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+
+        <article class="team-card" data-group="BOD">
+          <div class="team-photo-wrap">
+            <img src="assets/team/sonu-mishra.jpeg" alt="Sonu Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+          </div>
+          <h3>Sonu Mishra</h3>
+          <span class="team-role">Secretary • IT club</span>
+          <p>Official IT club leadership &amp; committee member.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Links CTA Banner -->
+    <section class="section container">
+      <div class="donate-banner">
+        <div>
+          
+          <h2>Ready to Build With Us?</h2>
+          <p>Check out our upcoming hackathons, open-source projects, full leadership team, or apply to become a member today.</p>
+        </div>
+        <div class="hero-cta">
+          <a href="join.html" class="btn btn-gradient btn-lg">Become a Member</a>
+          <a href="donations.html" class="btn btn-dark btn-lg">Support Club</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="section container" id="contact">
+    <div class="form-page-card">
+      <h2>Contact the IT Club</h2>
+      <p class="card-desc">Send a message to the club team. Your message will be stored for administrator follow-up.</p>
+      <form class="modal-form" id="contactPageForm">
+        <div class="form-row-2"><label>Full Name *<input name="name" required maxlength="160" /></label><label>Email *<input name="email" type="email" required /></label></div>
+        <label>Subject *<input name="subject" required maxlength="160" /></label>
+        <label>Message *<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+        <button type="submit" class="btn btn-gradient btn-lg full-width">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer container"><div class="footer-inner"><p>© 2026 IT Club · Built by <a class="creator-link" href="https://www.instagram.com/aadi_32121/" target="_blank" rel="noopener noreferrer">Aaditya Kumar Pandey</a></p></div></footer>
+
+  <!-- Event Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="registerModalTitle">Register for Event</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form class="modal-form" id="registerForm">
+        <input type="hidden" id="registerEventName" name="event" />
+        <label>Full Name
+          <input name="name" type="text" required maxlength="160" placeholder="Your full name" />
+        </label>
+        <label>Email Address
+          <input name="email" type="email" required placeholder="you@college.edu" />
+        </label>
+        <label>Class
+          <input name="class_name" type="text" required maxlength="80" placeholder="e.g. Class 11 / Bachelor" />
+        </label>
+        <label>Section
+          <input name="section" type="text" required maxlength="40" placeholder="e.g. A" />
+        </label>
+        <label>Stream
+          <select name="stream" required>
+            <option value="" disabled selected>Select your stream</option>
+            <option value="Science">Science</option>
+            <option value="Management">Management</option>
+            <option value="Law">Law</option>
+            <option value="Humanities">Humanities</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-gradient full-width confirm-registration">Confirm Registration</button>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="modal-backdrop terminal-backdrop" id="terminalModal" aria-hidden="true"><section class="terminal-stage" role="dialog" aria-modal="true" aria-label="IT Club simulated hacker typer experience"><header class="terminal-stage-header"><div><span class="terminal-lights">● ● ●</span><strong>IT CLUB // CYBER OPERATIONS SIMULATOR</strong><span class="terminal-live">● LIVE SIMULATION</span></div><button class="modal-close" data-close-terminal aria-label="Close terminal">×</button></header><div class="hacker-screen"><div class="hacker-hud"><span>SESSION: LAB-DEMO-2026</span><span>MODE: VISUAL ONLY</span><span id="hackerClock">00:00:00</span></div><div class="hacker-feed" id="hackerFeed"><div class="hacker-ascii">╔══════════════════════════════════════════════════════════════╗<br>║              IT CLUB // CYBER LAB SIMULATOR                 ║<br>╚══════════════════════════════════════════════════════════════╝</div><div class="hacker-lines" id="hackerLines" aria-live="polite"></div><div class="hacker-cursor">█</div></div><div class="hacker-bottom"><span>THREAT-SIMULATION VISUALIZER</span><span>NO NETWORK TARGETS · NO REAL ATTACKS</span><span>ESC TO EXIT</span></div></div></section></div>
+  <div class="modal-backdrop" id="memberModal" aria-hidden="true"><div class="modal member-modal"><button class="modal-close member-close" data-close-member aria-label="Close">×</button><div id="memberModalContent"></div></div></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

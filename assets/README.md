@@ -1,0 +1,1 @@
+Place the official club logo at `assets/logo.png` and approved member photographs at `assets/team/<first-last>.jpg`. The supplied Version 11 archive did not include these referenced binary assets, so they cannot be restored here. Only upload images with the subject's permission.
