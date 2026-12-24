@@ -1,0 +1,101 @@
+name: itclub-platform
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NODE_ENV: production
+      SITE_ORIGIN: http://127.0.0.1:${WEB_PORT:-13000}
+      API_INTERNAL_ORIGIN: http://api:8000
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-13000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: development
+      APP_SECRET: ${PLATFORM_APP_SECRET:-local-development-secret-not-for-production-32chars}
+      ADMIN_USERNAME: ${PLATFORM_ADMIN_USERNAME:-local-admin}
+      ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD:-local-development-password}
+      DATABASE_URL: postgresql+psycopg://itclub:${PLATFORM_POSTGRES_PASSWORD:-local-development-only}@postgres:5432/itclub
+      REDIS_URL: redis://redis:6379/0
+      COOKIE_SECURE: "false"
+      CORS_ORIGINS: http://127.0.0.1:${WEB_PORT:-13000}
+      MEDIA_DIR: /app/media
+    ports:
+      - "127.0.0.1:${API_PORT:-18080}:8000"
+    volumes:
+      - media_data:/app/media
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: itclub
+      POSTGRES_USER: itclub
+      POSTGRES_PASSWORD: ${PLATFORM_POSTGRES_PASSWORD:-local-development-only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itclub -d itclub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:8.0
+    profiles:
+      - optional-mongo-activity-logs
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  media_data:
+  postgres_data:
+  mongo_data:
