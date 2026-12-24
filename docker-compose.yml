@@ -11,15 +11,34 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   api:
     build: ./backend
     env_file: ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg://itclub:${POSTGRES_PASSWORD}@db:5432/itclub
-    ports: ["127.0.0.1:8000:8000"]
+      REDIS_URL: redis://cache:6379/0
+      MEDIA_DIR: /app/media
+    ports: ["127.0.0.1:18000:8000"]
     volumes: ["media_data:/app/media"]
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       db: {condition: service_healthy}
+      cache: {condition: service_healthy}
 volumes:
   postgres_data:
   media_data:

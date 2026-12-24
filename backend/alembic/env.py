@@ -1,9 +1,15 @@
+import os
 from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 from app.main import Base
 config=context.config
 if config.config_file_name: fileConfig(config.config_file_name)
+database_url=os.getenv('DATABASE_URL')
+if database_url:
+    if database_url.startswith('postgres://'): database_url=database_url.replace('postgres://','postgresql+psycopg://',1)
+    if database_url.startswith('postgresql://'): database_url=database_url.replace('postgresql://','postgresql+psycopg://',1)
+    config.set_main_option('sqlalchemy.url',database_url.replace('%','%%'))
 target_metadata=Base.metadata
 def run_migrations_offline():
     context.configure(url=config.get_main_option('sqlalchemy.url'),target_metadata=target_metadata,literal_binds=True,compare_type=True)

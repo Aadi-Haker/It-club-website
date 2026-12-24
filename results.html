@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verified IT Club competition results, event highlights, and project milestones." />
+  <title>Results — IT Club</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('it-club-theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-cyan" aria-hidden="true"></div>
+  <div class="glow glow-purple" aria-hidden="true"></div>
+
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="assets/logo.png" alt="" class="brand-logo" />
+        </span>
+        <span>IT club</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="programs.html">Code Lab</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="results.html" class="active" aria-current="page">Results</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="join.html" class="btn btn-gradient btn-sm">Become a Member</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero container">
+      <h1>IT Club Selection Results</h1>
+      <p>Check your IT Club selection result using the same name, class, and section from your membership application.</p>
+    </section>
+
+    <section class="section container" aria-labelledby="selection-check-title">
+      <div class="form-page-card selection-checker">
+        <h2 id="selection-check-title">Check your selection</h2>
+        <p class="card-desc">Enter your details as provided in your membership application. Your result will appear here.</p>
+        <form class="modal-form" id="selectionCheckForm" novalidate>
+          <label for="selectionName">Name
+            <input id="selectionName" name="name" type="text" autocomplete="name" maxlength="160" required />
+          </label>
+          <div class="form-row-2">
+            <label for="selectionClass">Class
+              <input id="selectionClass" name="class_name" type="text" maxlength="80" required />
+            </label>
+            <label for="selectionSection">Section
+              <input id="selectionSection" name="section" type="text" maxlength="80" required />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-gradient btn-lg full-width">Check Result</button>
+        </form>
+        <p class="selection-result" id="selectionResult" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="published-results-title">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow mono">OFFICIAL CLUB RECORD</span>
+          <h2 id="published-results-title">Verified results</h2>
+          <p class="card-desc">Results are shared here once the details have been confirmed by the club team.</p>
+        </div>
+      </div>
+
+      <div class="event-empty" role="status" aria-live="polite">
+        <span class="pill-tag muted">No results published</span>
+        <h3>No verified results yet</h3>
+        <p>There are no official results to display right now. Check back for confirmed updates from club events, competitions, and project work.</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="results-categories-title">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow mono">WHAT WE TRACK</span>
+          <h2 id="results-categories-title">A record of learning and progress</h2>
+          <p class="card-desc">Browse the activities and work that can contribute to future published results.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="project-card">
+          <div class="event-meta"><span class="pill-tag">Competitions</span></div>
+          <h3>Competition outcomes</h3>
+          <p>Confirmed placements, awards, and challenge outcomes will be listed with their event context.</p>
+          <a class="btn btn-dark btn-sm" href="events.html">Explore events</a>
+        </article>
+        <article class="project-card">
+          <div class="event-meta"><span class="pill-tag">Community</span></div>
+          <h3>Event highlights</h3>
+          <p>Highlights from workshops, meetups, and other club activities can be shared after they take place.</p>
+          <a class="btn btn-dark btn-sm" href="events.html">View event schedule</a>
+        </article>
+        <article class="project-card">
+          <div class="event-meta"><span class="pill-tag">Builds</span></div>
+          <h3>Project milestones</h3>
+          <p>Meaningful project releases and milestones can be recognized as teams make progress.</p>
+          <a class="btn btn-dark btn-sm" href="projects.html">Explore projects</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-inner">
+      <p>© 2026 IT Club · Built by <a class="creator-link" href="https://www.instagram.com/aadi_32121/" target="_blank" rel="noopener noreferrer">Aaditya Kumar Pandey</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

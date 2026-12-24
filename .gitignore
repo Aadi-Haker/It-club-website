@@ -1,11 +1,15 @@
 **/.env
 **/.env.*
 !**/.env.example
+!**/.env.production.example
 
 .idea/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
+**/.venv-incompatible-*/
+venv/
 *.db
 *.sqlite3
 backend/media/
@@ -13,3 +17,7 @@ node_modules/
 .next/
 dist/
 build/
+/backups/
+*.dump
+itclub-media-*.tar.gz
+itclub-media-*.tar.gz.age

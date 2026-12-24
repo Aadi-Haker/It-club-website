@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>IT club — Building the Next Generation of Builders</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +28,7 @@
     <nav class="navbar">
       <a href="index.html" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <img src="assets/logo.jpeg" alt="IT club Logo" class="brand-logo" />
+          <img src="assets/logo.png" alt="IT club Logo" class="brand-logo" />
         </span>
         <span>IT club</span>
       </a>
@@ -38,7 +39,7 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="programs.html">Code Lab</a></li>
         <li><a href="team.html">Team</a></li>
-        <li><a href="donations.html">Donations</a></li>
+        <li><a href="results.html">Results</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -95,7 +96,7 @@
     <!-- Bento Grid Showcase -->
     <section class="bento-section container">
       <div class="bento-grid">
-        <article class="bento-card clickable-card" role="link" tabindex="0" data-href="team.html" aria-label="Explore active members">
+        <article class="bento-card clickable-card" role="link" tabindex="0" data-href="team.html" aria-label="Explore the IT Club team">
           <div class="card-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -104,18 +105,9 @@
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           </div>
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Active Members</div>
-          <div class="avatar-row">
-            <div class="avatars">
-              <span class="avatar" style="background:#38bdf8">DB</span>
-              <span class="avatar" style="background:#8b5cf6">CB</span>
-              <span class="avatar" style="background:#10b981">SM</span>
-              <span class="avatar" style="background:#f59e0b">NB</span>
-              <span class="avatar more">+17</span>
-            </div>
-            <span class="live-dot"><i></i> Active team</span>
-          </div>
+          <div class="stat-label">Meet the team</div>
+          <p class="card-desc">Learn about the people and leadership behind IT Club.</p>
+          <div class="avatar-row"><span class="live-dot">Explore the team</span></div>
         </article>
 
         <article class="bento-card bento-featured">
@@ -130,16 +122,12 @@
             </div>
             <span class="pill-tag">Event</span>
           </div>
-          <h3 class="card-title">HACK-ATHON 2026:<br />Code the Future</h3>
+          <h3 class="card-title" id="featuredEventTitle">Loading published events…</h3>
+          <p class="card-desc" id="featuredEventSummary">Events shown here come from the club schedule.</p>
           <div class="countdown-row">
-            <div class="countdown" id="countdown">
-              <div><span id="days">04</span><small>Days</small></div>
-              <span class="colon">:</span>
-              <div><span id="hours">12</span><small>Hrs</small></div>
-              <span class="colon">:</span>
-              <div><span id="mins">30</span><small>Min</small></div>
-            </div>
-            <button class="btn btn-gradient btn-register-prominent" data-register-event="HACK-ATHON 2026: Code the Future">Register Now</button>
+            <span class="mono" id="featuredEventDate" aria-live="polite"></span>
+            <a href="events.html" class="btn btn-dark btn-sm">View event schedule</a>
+            <button class="btn btn-gradient btn-register-prominent" id="featuredEventRegister" hidden>Register Now</button>
           </div>
         </article>
 
@@ -164,7 +152,7 @@
           
           <h2>Meet Our Core Team</h2>
         </div>
-        <a href="team.html" class="btn btn-dark btn-sm">View All 17 Members →</a>
+        <a href="team.html" class="btn btn-dark btn-sm">View the full team →</a>
       </div>
 
       <div class="team-grid">
@@ -180,7 +168,7 @@
 
         <article class="team-card" data-group="BOD">
           <div class="team-photo-wrap">
-            <img src="assets/team/christina-poudel.jpeg" alt="Christina Poudel" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/christina-poudel.jpeg" alt="" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Christina Boudel</h3>
@@ -222,7 +210,7 @@
 
     <!-- Quick Links CTA Banner -->
     <section class="section container">
-      <div class="donate-banner">
+      <div class="quick-links-banner">
         <div>
           
           <h2>Ready to Build With Us?</h2>
@@ -230,7 +218,7 @@
         </div>
         <div class="hero-cta">
           <a href="join.html" class="btn btn-gradient btn-lg">Become a Member</a>
-          <a href="donations.html" class="btn btn-dark btn-lg">Support Club</a>
+          <a href="results.html" class="btn btn-dark btn-lg">Check Results</a>
         </div>
       </div>
     </section>
@@ -287,10 +275,11 @@
   </div>
 
 
-  <div class="modal-backdrop terminal-backdrop" id="terminalModal" aria-hidden="true"><section class="terminal-stage" role="dialog" aria-modal="true" aria-label="IT Club simulated hacker typer experience"><header class="terminal-stage-header"><div><span class="terminal-lights">● ● ●</span><strong>IT CLUB // CYBER OPERATIONS SIMULATOR</strong><span class="terminal-live">● LIVE SIMULATION</span></div><button class="modal-close" data-close-terminal aria-label="Close terminal">×</button></header><div class="hacker-screen"><div class="hacker-hud"><span>SESSION: LAB-DEMO-2026</span><span>MODE: VISUAL ONLY</span><span id="hackerClock">00:00:00</span></div><div class="hacker-feed" id="hackerFeed"><div class="hacker-ascii">╔══════════════════════════════════════════════════════════════╗<br>║              IT CLUB // CYBER LAB SIMULATOR                 ║<br>╚══════════════════════════════════════════════════════════════╝</div><div class="hacker-lines" id="hackerLines" aria-live="polite"></div><div class="hacker-cursor">█</div></div><div class="hacker-bottom"><span>THREAT-SIMULATION VISUALIZER</span><span>NO NETWORK TARGETS · NO REAL ATTACKS</span><span>ESC TO EXIT</span></div></div></section></div>
+  <div class="modal-backdrop terminal-backdrop" id="terminalModal" aria-hidden="true"><section class="terminal-stage" role="dialog" aria-modal="true" aria-label="IT Club local Python desktop launcher"><header class="terminal-stage-header"><div><span class="terminal-lights">● ● ●</span><strong>GHOST TERMINAL // LOCAL PYTHON APP</strong><span class="terminal-live">● LOCAL DESKTOP APP</span></div><button class="modal-close" data-close-terminal aria-label="Close terminal launcher">×</button></header><div class="hacker-screen"><p>Use the terminal button to start the original Python program in a separate desktop window. The displayed security activity is fictional.</p></div></section></div>
   <div class="modal-backdrop" id="memberModal" aria-hidden="true"><div class="modal member-modal"><button class="modal-close member-close" data-close-member aria-label="Close">×</button><div id="memberModalContent"></div></div></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
+  <script src="ghost-terminal.js"></script>
 </body>
 </html>

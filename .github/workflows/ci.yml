@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies and audit tool
+        run: python -m pip install -r backend/requirements-dev.txt pip-audit
+
+      - name: Run backend tests
+        working-directory: backend
+        run: python -m pytest -q tests
+
+      - name: Audit Python dependencies
+        run: pip-audit -r backend/requirements-dev.txt
+
+      - name: Build API container image
+        run: docker build --tag itclub-api:ci backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Lint frontend
+        run: npm --prefix frontend run lint
+
+      - name: Type-check frontend
+        run: npm --prefix frontend run typecheck
+
+      - name: Test frontend
+        run: npm --prefix frontend test
+
+      - name: Audit npm dependencies
+        run: npm --prefix frontend audit --audit-level=high
+
+      - name: Build frontend
+        env:
+          NEXT_PUBLIC_SITE_URL: https://itclub-ci-validation.net
+          NEXT_PUBLIC_API_BASE_URL: https://api.itclub-ci-validation.net
+          NEXT_PUBLIC_LEGACY_SITE_URL: https://legacy.itclub-ci-validation.net
+        run: npm --prefix frontend run build

@@ -27,7 +27,7 @@
     <nav class="navbar">
       <a href="index.html" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <img src="assets/logo.jpeg" alt="IT club Logo" class="brand-logo" />
+          <img src="assets/logo.png" alt="IT club Logo" class="brand-logo" />
         </span>
         <span>IT club</span>
       </a>
@@ -38,7 +38,7 @@
         <li><a href="projects.html">Projects</a></li>
         <li><a href="programs.html">Code Lab</a></li>
         <li><a href="team.html">Team</a></li>
-        <li><a href="donations.html">Donations</a></li>
+        <li><a href="results.html">Results</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -75,78 +75,14 @@
     <section class="section container">
       <div class="section-header">
         <h2>Event Schedule</h2>
-        <div class="tab-group" role="tablist">
-          <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
-          <button class="tab-btn" data-tab="past">Past</button>
+        <div class="tab-group" role="group" aria-label="Filter events">
+          <button type="button" class="tab-btn active" data-tab="upcoming" aria-pressed="true">Upcoming</button>
+          <button type="button" class="tab-btn" data-tab="past" aria-pressed="false">Past</button>
         </div>
       </div>
 
-      <div class="cards-grid" id="eventsGrid">
-        <article class="event-card" data-category="upcoming">
-          <div class="event-meta">
-            <span class="pill-tag">Upcoming</span>
-            <span class="mono">Jan 18, 2027</span>
-          </div>
-          <h3>HACK-ATHON 2026: Code the Future</h3>
-          <p>36-hour national-level hackathon focusing on AI agents, cybersecurity, and full-stack web apps.</p>
-          <div class="event-footer">
-            <span class="mono">Main Auditorium</span>
-            <button class="btn btn-gradient btn-sm" data-register-event="HACK-ATHON 2026: Code the Future">Register Now</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="upcoming">
-          <div class="event-meta">
-            <span class="pill-tag">Upcoming</span>
-            <span class="mono">Feb 05, 2027</span>
-          </div>
-          <h3>Full-Stack Docker &amp; Cloud Workshop</h3>
-          <p>Hands-on session covering containers, CI/CD pipelines, and deploying production apps cleanly.</p>
-          <div class="event-footer">
-            <span class="mono">Lab 304</span>
-            <button class="btn btn-gradient btn-sm" data-register-event="Full-Stack Docker &amp; Cloud Workshop">Register Now</button>
-          </div>
-        </article>
-
-        <article class="event-card" data-category="upcoming">
-          <div class="event-meta">
-            <span class="pill-tag">Upcoming</span>
-            <span class="mono">Feb 22, 2027</span>
-          </div>
-          <h3>Cybersecurity &amp; CTF Bootcamp</h3>
-          <p>Practical web exploitation, Linux hardening, and Capture The Flag challenges for beginners and pros.</p>
-          <div class="event-footer">
-            <span class="mono">Seminar Hall B</span>
-            <button class="btn btn-gradient btn-sm" data-register-event="Cybersecurity &amp; CTF Bootcamp">Register Now</button>
-          </div>
-        </article>
-
-        <article class="event-card hidden" data-category="past">
-          <div class="event-meta">
-            <span class="pill-tag muted">Completed</span>
-            <span class="mono">Nov 12, 2026</span>
-          </div>
-          <h3>Git &amp; Open Source Fest 2026</h3>
-          <p>Over 180 students submitted their first pull requests and learned collaborative Git workflows.</p>
-          <div class="event-footer">
-            <span class="mono">180+ Attendees</span>
-            <span class="status-text">Archived</span>
-          </div>
-        </article>
-
-        <article class="event-card hidden" data-category="past">
-          <div class="event-meta">
-            <span class="pill-tag muted">Completed</span>
-            <span class="mono">Oct 03, 2026</span>
-          </div>
-          <h3>Intro to React &amp; Modern UI</h3>
-          <p>Two-day intensive bootcamp building responsive dark-mode web applications from scratch.</p>
-          <div class="event-footer">
-            <span class="mono">140+ Attendees</span>
-            <span class="status-text">Archived</span>
-          </div>
-        </article>
-      </div>
+      <p class="event-empty" id="eventsEmpty" role="status" aria-live="polite">Loading published events…</p>
+      <div class="cards-grid" id="eventsGrid" aria-live="polite"></div>
     </section>
   </main>
 
