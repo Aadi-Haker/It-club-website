@@ -15,11 +15,11 @@ export interface LanguageEntry {
 const languageGroups = [
   {
     category: "Web languages",
-    names: "HTML|CSS|JavaScript|TypeScript|JSX|TSX|SCSS|Sass|Less|Stylus|XHTML|SVG|MathML",
+    names: "HTML|CSS|JavaScript|TypeScript|JSX|TSX|SCSS|Sass|Less|Stylus|XHTML|SVG|MathML|XML",
   },
   {
     category: "Web frameworks and functional languages",
-    names: "Astro|Dart|ClojureScript|PureScript|Elm|Reason|ReScript",
+    names: "Astro|Dart|Clojure|ClojureScript|PureScript|Elm|Reason|ReScript",
   },
   {
     category: "General-purpose programming",
@@ -111,10 +111,12 @@ const extensionById: Readonly<Record<string, readonly string[]>> = {
   less: [".less"],
   stylus: [".styl"],
   xhtml: [".xhtml"],
+  xml: [".xml"],
   svg: [".svg"],
   mathml: [".mml"],
   astro: [".astro"],
   dart: [".dart"],
+  clojure: [".clj", ".cljc", ".edn"],
   clojurescript: [".cljs", ".cljc"],
   purescript: [".purs"],
   elm: [".elm"],
@@ -271,6 +273,8 @@ const documentationUrls: Readonly<Record<string, string>> = {
   html: "https://developer.mozilla.org/docs/Web/HTML",
   css: "https://developer.mozilla.org/docs/Web/CSS",
   javascript: "https://developer.mozilla.org/docs/Web/JavaScript",
+  xml: "https://developer.mozilla.org/docs/Web/XML",
+  clojure: "https://clojure.org/guides/getting_started",
   typescript: "https://www.typescriptlang.org/docs/",
   python: "https://docs.python.org/3/",
   java: "https://docs.oracle.com/en/java/",
