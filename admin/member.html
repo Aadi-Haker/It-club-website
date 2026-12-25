@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IT Club · Member Workspace</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div><span class="eyebrow">MEMBER WORKSPACE</span><h1 id="memberHeading">Member</h1><p>Your access is limited to the workspace and permissions assigned to your account.</p></div><button id="memberSignOut" class="secondary">Sign out</button></header>
+    <section class="panel"><h2>Published website items</h2><div id="workspaceItems" class="account-list"></div></section>
+    <section id="draftSection" class="panel hidden"><h2>My drafts</h2><form id="draftForm" class="account-form"><label>Draft title<input name="title" maxlength="160" required></label><label>Summary<input name="summary" maxlength="2000"></label><button>Create draft</button></form><p id="draftError" class="error" role="alert"></p><div id="draftList" class="account-list"></div></section>
+  </main>
+  <script src="member.js?v=rbac-v1"></script>
+</body>
+</html>

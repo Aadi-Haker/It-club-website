@@ -4,15 +4,17 @@ This workspace is the isolated Phase 1 foundation. It does not replace the curre
 
 ## Start the local stack
 
-From this directory, run:
+From this directory, copy `.env.example` to `.env` if needed and set a random `PLATFORM_APP_SECRET` (32+ characters), a unique `PLATFORM_ADMIN_USERNAME`, a unique `PLATFORM_ADMIN_PASSWORD` (14+ characters), a URL-safe `PLATFORM_POSTGRES_USER`, and a URL-safe random `PLATFORM_POSTGRES_PASSWORD` (letters/numbers only because both are embedded in `DATABASE_URL`). The Compose file has no fallback credentials.
+
+Then run:
 
 ```powershell
 docker compose up --build -d
 ```
 
-The web health endpoint is available at `http://127.0.0.1:13000/api/health`; the API health endpoint is at `http://127.0.0.1:18080/api/health`. PostgreSQL, Redis, and uploaded media use named volumes and are not published to host ports. Default credentials and signing key are development-only values for loopback testing; never reuse them outside local development.
+The web health endpoint is available at `http://127.0.0.1:13000/api/health`; the API health endpoint is at `http://127.0.0.1:18080/api/health`. PostgreSQL, Redis, and uploaded media use named volumes and are not published to host ports. These are local-only values; never reuse them outside local development.
 
-Copy `.env.example` to `.env` only if you need to override a port or a local development setting. The example contains variable names without values. The API's PostgreSQL password must use URL-safe characters when overridden because it is also included in `DATABASE_URL`.
+The API image uses the repository root build context so its Dockerfile can copy the backend and public site assets. `.env.example` lists variable names only; secrets must be set locally and are ignored by Git.
 
 MongoDB has no current application consumer and is excluded from the default stack. It can be started only for an explicitly approved activity-log design with:
 

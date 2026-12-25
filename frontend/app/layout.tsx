@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Providers } from "@/app/providers";
-import { legacyUrl } from "@/lib/legacy-url";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -34,16 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Providers>
           <SiteHeader />
           {children}
-          <footer className="site-footer">
-            <div className="container footer-inner">
-              <Link className="brand footer-brand" href="/">
-                <span aria-hidden="true" className="brand-mark">IT</span>
-                <span>IT club</span>
-              </Link>
-              <p>Learn together. Build together.</p>
-              <a href={legacyUrl("/community.html")}>Community guidelines</a>
-            </div>
-          </footer>
+          <SiteFooter />
         </Providers>
       </body>
     </html>

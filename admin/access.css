@@ -1,0 +1,18 @@
+.header-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.header-actions a{text-decoration:none}
+#impersonationStatus{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;margin:1rem 0;border:1px solid #e7b85b;border-radius:12px;background:#3a2a12;color:#ffe4a3}
+.account-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;align-items:end}
+.account-form fieldset{grid-column:1/-1}
+.permission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.45rem 1rem;margin-top:.75rem}
+.permission-choice{display:flex;align-items:flex-start;gap:.55rem;font-size:.92rem}
+.permission-choice input{width:auto;margin:.2rem 0 0}
+.account-list,.audit-list{display:grid;gap:1rem}
+.account-card{padding:1rem;border:1px solid #344254;border-radius:12px;background:#111b27}
+.account-card h3{margin:.1rem 0 .75rem}
+.account-card form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;align-items:end}
+.account-card fieldset{grid-column:1/-1}
+.account-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.55rem}
+.audit-row{padding:.75rem;border-bottom:1px solid #344254;overflow-wrap:anywhere}
+.audit-row time{display:block;color:#aab8c7;font-size:.85rem;margin-top:.25rem}
+.notice{padding:.75rem;border-radius:8px;background:#182636;color:#cbd8e6}
+@media(max-width:600px){#impersonationStatus{align-items:flex-start;flex-direction:column}.account-card form{grid-template-columns:1fr}}

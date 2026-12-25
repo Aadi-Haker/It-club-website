@@ -30,14 +30,14 @@ services:
 
   api:
     build:
-      context: ../backend
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: backend/Dockerfile
     environment:
       APP_ENV: development
-      APP_SECRET: ${PLATFORM_APP_SECRET:-local-development-secret-not-for-production-32chars}
-      ADMIN_USERNAME: ${PLATFORM_ADMIN_USERNAME:-local-admin}
-      ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD:-local-development-password}
-      DATABASE_URL: postgresql+psycopg://itclub:${PLATFORM_POSTGRES_PASSWORD:-local-development-only}@postgres:5432/itclub
+      APP_SECRET: ${PLATFORM_APP_SECRET:?Set PLATFORM_APP_SECRET in platform/.env}
+      ADMIN_USERNAME: ${PLATFORM_ADMIN_USERNAME:?Set PLATFORM_ADMIN_USERNAME in platform/.env}
+      ADMIN_PASSWORD: ${PLATFORM_ADMIN_PASSWORD:?Set PLATFORM_ADMIN_PASSWORD in platform/.env}
+      DATABASE_URL: postgresql+psycopg://${PLATFORM_POSTGRES_USER:?Set PLATFORM_POSTGRES_USER in platform/.env}:${PLATFORM_POSTGRES_PASSWORD:?Set PLATFORM_POSTGRES_PASSWORD in platform/.env}@postgres:5432/itclub
       REDIS_URL: redis://redis:6379/0
       COOKIE_SECURE: "false"
       CORS_ORIGINS: http://127.0.0.1:${WEB_PORT:-13000}
@@ -64,12 +64,12 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: itclub
-      POSTGRES_USER: itclub
-      POSTGRES_PASSWORD: ${PLATFORM_POSTGRES_PASSWORD:-local-development-only}
+      POSTGRES_USER: ${PLATFORM_POSTGRES_USER:?Set PLATFORM_POSTGRES_USER in platform/.env}
+      POSTGRES_PASSWORD: ${PLATFORM_POSTGRES_PASSWORD:?Set PLATFORM_POSTGRES_PASSWORD in platform/.env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U itclub -d itclub"]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 5s
       timeout: 5s
       retries: 10

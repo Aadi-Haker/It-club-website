@@ -21,6 +21,7 @@ if (process.env.NODE_ENV === "production") {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   reactStrictMode: true,
   async headers() {
     const securityHeaders = [

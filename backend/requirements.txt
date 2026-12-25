@@ -10,3 +10,4 @@ starlette==1.11.2
 itsdangerous==2.2.0
 redis==5.2.1
 alembic==1.14.0
+argon2-cffi==25.1.0

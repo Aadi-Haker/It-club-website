@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IT Club · Users &amp; Roles</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><span class="eyebrow">SUPER ADMIN</span><h1>Users &amp; Roles</h1><p>Create bounded accounts and review privileged actions.</p></div>
+      <div class="header-actions"><a class="secondary" href="index.html">Dashboard</a><button id="signOut" class="secondary hidden">Sign out</button></div>
+    </header>
+    <p id="accessMessage" class="panel" role="status">Checking your session…</p>
+    <section id="accessApp" class="hidden">
+      <section class="panel">
+        <h2>Create account</h2>
+        <p>Admin and Member permissions are limited to their respective allowlists. No account can be assigned the Super Admin role.</p>
+        <form id="createAccountForm" class="account-form">
+          <label>Account ID<input name="username" autocomplete="off" minlength="3" maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9._@-]*" required></label>
+          <label>Temporary password<input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="256" required></label>
+          <label>Role<select name="role"><option value="admin">Admin</option><option value="member">Member</option></select></label>
+          <fieldset><legend>Permissions</legend><div id="createPermissions" class="permission-grid"></div></fieldset>
+          <button type="submit">Create account</button>
+        </form>
+        <p id="createError" class="error" role="alert"></p>
+      </section>
+      <section class="panel">
+        <div class="toolbar"><h2>Accounts</h2><button id="refreshAccounts" class="secondary" type="button">Refresh</button></div>
+        <div id="accountList" class="account-list"></div>
+        <p id="accountError" class="error" role="alert"></p>
+      </section>
+      <section class="panel">
+        <h2>Security audit</h2>
+        <div id="auditList" class="audit-list"></div>
+      </section>
+    </section>
+    <footer>Account credentials are hashed by the backend and are never displayed after creation.</footer>
+  </main>
+  <script src="access.js?v=rbac-v1"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 
 ## Executive summary
 
-This is an IT Club public website with nine legacy HTML routes, a browser-local/remote Code Lab, a separate administrator console, and a FastAPI API for member/event/contact records. The repository also contains an incremental Next.js frontend, but its homepage and catch-all routes redirect to the legacy site; `/code-lab` is its main standalone page. Current backend code has useful controls (origin allow-listing, CSRF checks for admin writes, request limits, rate limits, secure cookie options, and a restricted development-only native-terminal launcher), but the combined website is not yet demonstrated production-ready.
+This is an IT Club public website with eight legacy HTML routes, a browser-local/remote Code Lab, a separate administrator console, and a FastAPI API for member/event/contact records. The repository also contains an incremental Next.js frontend, but its homepage and catch-all routes redirect to the legacy site; `/code-lab` is its main standalone page. Current backend code has useful controls (origin allow-listing, CSRF checks for admin writes, request limits, rate limits, secure cookie options, and a restricted development-only native-terminal launcher), but the combined website is not yet demonstrated production-ready.
 
 Highest-priority owner review items are: the public selection-check endpoint reveals a selection state for a match on name/class/section; the legacy Code Lab sends arbitrary source to public compiler services for several languages; public forms collect personal/student details without a visible privacy/retention notice; and the public registration API does not verify that the submitted event is a published, open event. These are findings to triage and address in the new application, not edits to existing files.
 
@@ -14,7 +14,7 @@ Highest-priority owner review items are: the public selection-check endpoint rev
 
 | Area | Observed technology | Current role |
 | --- | --- | --- |
-| Public pages | HTML, CSS, browser JavaScript | Nine visitor-facing legacy pages, shared `styles.css`/`script.js`, local theme and interactive behavior. |
+| Public pages | HTML, CSS, browser JavaScript | Eight visitor-facing legacy pages, shared `styles.css`/`script.js`, local theme and interactive behavior. |
 | Backend | Python 3, FastAPI, Pydantic, SQLAlchemy, Alembic | REST API, request validation, persistence, administrator authentication, audit, rate limiting, media, and migrations. |
 | Native local demo | Python, Tkinter | GHOST Terminal desktop demo, launched only by a loopback development API request on Windows. |
 | Incremental frontend | TypeScript, TSX, React 19, Next.js App Router | A partially built app; current root/catch-all routes redirect to the legacy server, while `/code-lab` is a standalone editor/catalog. |
@@ -38,7 +38,6 @@ No Express, GraphQL server, Prisma, MongoDB, JWT/OAuth identity service, WebSock
 | `/team.html` | Team roster/photos/roles, browser-side group filter, profile modal, event registration modal, and a member-add flow that only changes the current browser view (not centrally persisted). |
 | `/results.html` | Public selection checker using name/class/section plus a static “no verified results” section and links to events/projects. |
 | `/join.html` | Membership application form with contact, school/class, interest, portfolio, and motivation fields. |
-| `/terminal.html` | Standalone simulated “Cyber Ops Desktop” page with a full-screen visual desktop and interactive panels; it is a simulation, not an actual operations console. |
 | `/admin/` | Separate administrator sign-in and management console for overview, membership applications, event registrations, events, projects, team, contact, content, audit records, exports, and media. Requires the API. |
 | Next.js `/code-lab` | Catalog/search/filter for the requested language showcase, CodeMirror editing, starter code, local save/load/download/copy, practice tasks/hints, and language/security metadata. Execution is explicitly disabled in this new page. |
 | Next.js `/` and catch-all | Currently redirect to configured legacy-site origin; these are not rebuilt Next.js visitor pages. |

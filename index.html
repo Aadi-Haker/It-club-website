@@ -68,7 +68,7 @@
   </header>
 
   <main>
-    <section class="hero container">
+    <section class="hero container" id="about">
       <h1 class="hero-title">
         BUILDING THE NEXT<br />
         GENERATION OF BUILDERS.
@@ -158,7 +158,7 @@
       <div class="team-grid">
         <article class="team-card" data-group="BOD">
           <div class="team-photo-wrap">
-            <img src="assets/team/deepshan-bhatta.jpeg" alt="Deepshan Bhatta" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/deepshan-bhatta.jpeg" alt="Deepshan Bhatta" class="team-photo" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Deepshan Bhatta</h3>
@@ -168,7 +168,7 @@
 
         <article class="team-card" data-group="BOD">
           <div class="team-photo-wrap">
-            <img src="assets/team/christina-poudel.jpeg" alt="" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/christina-poudel.jpeg" alt="" class="team-photo" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Christina Boudel</h3>
@@ -178,7 +178,7 @@
 
         <article class="team-card" data-group="BOD">
           <div class="team-photo-wrap">
-            <img src="assets/team/sarbesh-mishra.jpeg" alt="Sarbesh Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/sarbesh-mishra.jpeg" alt="Sarbesh Mishra" class="team-photo" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Sarbesh Mishra</h3>
@@ -188,7 +188,7 @@
 
         <article class="team-card" data-group="Executive">
           <div class="team-photo-wrap">
-            <img src="assets/team/aayush-adhikari.jpeg" alt="Aayush Adhikari" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/aayush-adhikari.jpeg" alt="Aayush Adhikari" class="team-photo" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Aayush Adhikari</h3>
@@ -198,7 +198,7 @@
 
         <article class="team-card" data-group="BOD">
           <div class="team-photo-wrap">
-            <img src="assets/team/sonu-mishra.jpeg" alt="Sonu Mishra" class="team-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/team/sonu-mishra.jpeg" alt="Sonu Mishra" class="team-photo" />
             <div class="team-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
           </div>
           <h3>Sonu Mishra</h3>
@@ -275,7 +275,7 @@
   </div>
 
 
-  <div class="modal-backdrop terminal-backdrop" id="terminalModal" aria-hidden="true"><section class="terminal-stage" role="dialog" aria-modal="true" aria-label="IT Club local Python desktop launcher"><header class="terminal-stage-header"><div><span class="terminal-lights">● ● ●</span><strong>GHOST TERMINAL // LOCAL PYTHON APP</strong><span class="terminal-live">● LOCAL DESKTOP APP</span></div><button class="modal-close" data-close-terminal aria-label="Close terminal launcher">×</button></header><div class="hacker-screen"><p>Use the terminal button to start the original Python program in a separate desktop window. The displayed security activity is fictional.</p></div></section></div>
+  <div class="modal-backdrop terminal-backdrop" id="terminalModal" aria-hidden="true"><section class="terminal-stage" role="dialog" aria-modal="true" aria-label="IT Club in-page GHOST Terminal browser app"><header class="terminal-stage-header"><div><span class="terminal-lights">● ● ●</span><strong>GHOST TERMINAL // LOCAL BROWSER APP</strong><span class="terminal-live">● CLIENT-SIDE APP</span><span class="terminal-live terminal-runtime-status" id="terminalRuntimeStatus" aria-live="polite">● LOCAL BROWSER APP · IDLE</span></div><button class="modal-close" data-close-terminal aria-label="Close terminal">×</button></header><div class="hacker-screen"><p>This is a browser-native port inspired by <code>ghost_terminal_v2.py</code>. It runs local UI logic and built-in commands in this page; the Tkinter Python file, shell commands, and host actions are not executed.</p></div></section></div>
   <div class="modal-backdrop" id="memberModal" aria-hidden="true"><div class="modal member-modal"><button class="modal-close member-close" data-close-member aria-label="Close">×</button><div id="memberModalContent"></div></div></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

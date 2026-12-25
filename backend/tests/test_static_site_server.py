@@ -67,6 +67,23 @@ class TestStaticSiteRouting:
         status, _, admin = self.get("/admin/")
         assert status == 200
         assert b"Admin Console" in admin
+        assert b"Super Admin ID" in admin
+        assert b'name="username"' in admin
+        assert b'value="001"' not in admin
+        assert b'name="password"' in admin
+        assert b'type="password"' in admin
+        assert b'id="loginError"' in admin
+        assert b'id="accessLink"' in admin
+
+        status, _, account_access = self.get("/admin/access.html")
+        assert status == 200 and b"Users &amp; Roles" in account_access
+        assert b"createAccountForm" in account_access and b"auditList" in account_access
+
+        status, _, member_workspace = self.get("/admin/member.html")
+        assert status == 200 and b"Published website items" in member_workspace
+        assert self.get("/admin/rbac.js")[0] == 200
+        assert self.get("/admin/access.js")[0] == 200
+        assert self.get("/admin/member.js")[0] == 200
 
     def test_results_is_a_dedicated_page_not_the_home_fallback(self):
         status, content_type, page = self.get("/results.html")
@@ -76,9 +93,9 @@ class TestStaticSiteRouting:
         assert page != (PROJECT_ROOT / "index.html").read_bytes()
         assert b"<title>Results" in page
         assert b'id="selectionCheckForm"' in page
-        assert b'name="name"' in page
-        assert b'name="class_name"' in page
-        assert b'name="section"' in page
+        assert b'name="reference"' in page
+        assert b'name="class_name"' not in page
+        assert b'name="section"' not in page
         assert b"Check Result" in page
         assert b"Verified results" in page
         assert b"No verified results yet" in page
@@ -88,9 +105,29 @@ class TestStaticSiteRouting:
         for page in PROJECT_ROOT.glob("*.html"):
             assert b"donations.html" not in page.read_bytes()
 
+    def test_terminal_page_is_removed_and_not_served(self):
+        assert not (PROJECT_ROOT / "terminal.html").exists()
+        assert self.get("/terminal.html")[0] == 404
+
     def test_missing_asset_is_not_misserved_as_html(self):
         status, _, _ = self.get("/missing-styles.css")
         assert status == 404
+
+    def test_shared_footer_assets_are_served_for_public_site_pages(self):
+        for path, content_type in (("/footer.js", "application/javascript"), ("/footer.css", "text/css")):
+            status, received_type, body = self.get(path)
+            assert status == 200
+            assert received_type == content_type
+            assert body
+
+        status, _, shared_script = self.get("/script.js")
+        assert status == 200
+        assert b"footer.js" in shared_script
+
+        for page in ("index.html", "community.html", "events.html", "join.html", "programs.html", "projects.html", "results.html", "team.html"):
+            status, _, body = self.get(f"/{page}")
+            assert status == 200
+            assert b"script.js" in body
 
     def test_favicon_uses_the_existing_site_logo(self):
         status, content_type, body = self.get("/favicon.ico")
@@ -103,3 +140,7 @@ class TestStaticSiteRouting:
             status, _, body = self.get(path)
             assert status == 404
             assert body != (PROJECT_ROOT / "index.html").read_bytes()
+
+    def test_repository_files_are_not_exposed_by_the_static_server(self):
+        for path in ("/README.md", "/backend/app/main.py", "/test_itclub.db", "/.env"):
+            assert self.get(path)[0] == 404

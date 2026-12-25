@@ -19,10 +19,11 @@ import { getCodeLabTasks } from "@/lib/code-lab-tasks";
 const savedSnippetKey = "itclub-code-lab-snippet-v1";
 const maxSavedCodeLength = 500_000;
 
-function editorExtensions(languageId: string): Extension[] {
+function editorExtensions(languageId: string, nonce: string): Extension[] {
   const editorMode = languageCatalog.find((language) => language.id === languageId)?.editorMode;
   const extensions: Extension[] = [
     EditorView.lineWrapping,
+    EditorView.cspNonce.of(nonce),
     EditorView.contentAttributes.of({ "aria-label": "Code editor" }),
     keymap.of([indentWithTab]),
   ];
@@ -56,7 +57,7 @@ function editorExtensions(languageId: string): Extension[] {
   return extensions;
 }
 
-export function CodeLabWorkspace() {
+export function CodeLabWorkspace({ nonce }: { nonce: string }) {
   const [selectedLanguageId, setSelectedLanguageId] = useState("python");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All categories");
@@ -67,7 +68,7 @@ export function CodeLabWorkspace() {
   const [visibleHintId, setVisibleHintId] = useState<string | null>(null);
 
   const selectedLanguage = languageCatalog.find(({ id }) => id === selectedLanguageId) ?? languageCatalog[0];
-  const extensions = useMemo(() => editorExtensions(selectedLanguage.id), [selectedLanguage.id]);
+  const extensions = useMemo(() => editorExtensions(selectedLanguage.id, nonce), [selectedLanguage.id, nonce]);
   const tasks = useMemo(() => getCodeLabTasks(code, snippetSaved), [code, snippetSaved]);
   const completedTasks = tasks.filter(({ status: taskStatus }) => taskStatus === "completed").length;
   const visibleLanguages = useMemo(() => {

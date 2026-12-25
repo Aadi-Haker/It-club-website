@@ -4,13 +4,15 @@ This document covers deployment boundaries and operator-run PostgreSQL/media bac
 
 ## Production service boundary
 
-- Host the legacy static site on a static web host with the required `index.html` fallback, Next.js on a supported Node.js host, and FastAPI behind an HTTPS reverse proxy. Do not expose Python's `serve.py` as the production web server.
+- The API image includes the allowlisted canonical public site and serves it at `/` alongside `/api/*`; a separate static host or Next.js deployment remains optional. Do not expose Python's `serve.py` as the production web server.
 - Use managed PostgreSQL and authenticated TLS Redis, set production secrets through the platform's secret manager, and restrict API/database/cache ingress to required services.
 - Set `FORWARDED_ALLOW_IPS` to the exact reverse-proxy IPs or the narrowest necessary CIDRs. Uvicorn uses this allowlist to honor `X-Forwarded-For` and derive the client address used by API rate limits; production startup rejects missing, malformed, wildcard, or all-address trust. Ensure the edge proxy overwrites or safely appends `X-Forwarded-For`, and block direct access that bypasses it. Never trust arbitrary client-supplied forwarding headers.
-- Build and deploy the API image from `backend/Dockerfile`; it runs migrations before starting Uvicorn. Review and apply migrations through a controlled release process, not ad-hoc production schema edits.
+- Build the image from the repository root with `docker build --file backend/Dockerfile .`; the Docker Compose and CI configurations use this same root context. It runs migrations before starting Uvicorn. Review and apply migrations through a controlled release process, not ad-hoc production schema edits.
 - Configure monitored HTTPS health checks against `/api/health`. Keep the API, database, Redis, and media volume off public networks except for the intended HTTPS entry point.
 - The API enforces request-body caps before parsing: 16 KiB for public form submissions, 4 KiB for admin login, 64 KiB for other API mutation requests, and 5 MiB plus multipart overhead for media uploads. Configure reverse-proxy limits as an additional ingress safeguard, and test that its limits permit the documented API caps.
 - Cookie-authenticated admin writes and logout require a valid double-submit CSRF token and an exact `Origin` present in `CORS_ORIGINS`; configure that variable with every trusted browser admin origin and do not weaken the check to accept missing origins.
+- The `0002_rbac_accounts` migration adds database-backed Admin/Member accounts and owner-scoped Member drafts; `0003_argon2id_password_hashes` widens the account hash column. Back up first and run `alembic upgrade head` through the controlled migration step before serving new code. New account passwords use Argon2id; legacy PBKDF2 hashes upgrade on successful login. Account suspension/password reset revokes sessions.
+- Keep `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and a 64+ hexadecimal-character random `APP_SECRET` in the platform secret manager. The Super Admin account is environment-managed rather than a database role; Admin and Member permissions are server-enforced allowlists, and global settings/deployment controls are intentionally not exposed through website sessions. MFA/TOTP is not implemented; place an enforced identity-provider control in front of privileged access until it is.
 
 ## PostgreSQL backup creation
 

@@ -23,6 +23,7 @@ def expect_http_error(status_code, request, app_env="development", origins=None)
             request,
             app_env,
             origins or ["http://127.0.0.1:8080"],
+            "test-session",
         )
     assert error.value.status_code == status_code
 
@@ -56,6 +57,7 @@ def test_launcher_starts_only_the_bundled_script_once(monkeypatch):
     monkeypatch.setattr(launcher, "IS_WINDOWS", True)
     monkeypatch.setattr(launcher, "HAS_TKINTER", True)
     monkeypatch.setattr(launcher, "_process", None)
+    monkeypatch.setattr(launcher, "_session_ids", set())
     assert launcher.GHOST_TERMINAL_SCRIPT.is_file()
     spawned = []
 
@@ -69,10 +71,10 @@ def test_launcher_starts_only_the_bundled_script_once(monkeypatch):
 
     monkeypatch.setattr(launcher.subprocess, "Popen", fake_popen)
     first = launcher.launch_local_ghost_terminal(
-        make_request(), "development", ["http://127.0.0.1:8080"]
+        make_request(), "development", ["http://127.0.0.1:8080"], "browser-session"
     )
     second = launcher.launch_local_ghost_terminal(
-        make_request(), "development", ["http://127.0.0.1:8080"]
+        make_request(), "development", ["http://127.0.0.1:8080"], "browser-session"
     )
 
     assert first == {"status": "started"}
@@ -82,3 +84,80 @@ def test_launcher_starts_only_the_bundled_script_once(monkeypatch):
     assert args == [str(launcher.sys.executable), "-I", "-B", str(launcher.GHOST_TERMINAL_SCRIPT)]
     assert kwargs["shell"] is False
     assert kwargs["cwd"] == str(launcher.PROJECT_ROOT)
+
+
+def test_launcher_shares_process_until_the_last_session_closes(monkeypatch):
+    monkeypatch.setattr(launcher, "IS_WINDOWS", True)
+    monkeypatch.setattr(launcher, "HAS_TKINTER", True)
+    monkeypatch.setattr(launcher, "_process", None)
+    monkeypatch.setattr(launcher, "_session_ids", set())
+
+    class RunningProcess:
+        def poll(self):
+            return None
+
+    process = RunningProcess()
+    monkeypatch.setattr(launcher.subprocess, "Popen", lambda *args, **kwargs: process)
+    terminated = []
+    monkeypatch.setattr(launcher, "_terminate_process_tree", lambda value: terminated.append(value) or True)
+    request = make_request()
+    origins = ["http://127.0.0.1:8080"]
+
+    assert launcher.launch_local_ghost_terminal(request, "development", origins, "session-a") == {"status": "started"}
+    assert launcher.launch_local_ghost_terminal(request, "development", origins, "session-b") == {"status": "already_running"}
+    assert launcher.stop_local_ghost_terminal(request, "development", origins, "session-a") == {"status": "still_in_use"}
+    assert terminated == []
+    assert launcher.stop_local_ghost_terminal(request, "development", origins, "session-b") == {"status": "stopped"}
+    assert terminated == [process]
+    assert launcher._session_ids == set()
+
+
+def test_launcher_does_not_stop_a_process_for_an_unowned_session(monkeypatch):
+    monkeypatch.setattr(launcher, "_session_ids", {"active-session"})
+
+    class RunningProcess:
+        def poll(self):
+            return None
+
+    process = RunningProcess()
+    monkeypatch.setattr(launcher, "_process", process)
+    terminated = []
+    monkeypatch.setattr(launcher, "_terminate_process_tree", lambda value: terminated.append(value) or True)
+
+    result = launcher.stop_local_ghost_terminal(
+        make_request(), "development", ["http://127.0.0.1:8080"], "other-session"
+    )
+
+    assert result == {"status": "not_owned"}
+    assert terminated == []
+    assert launcher._session_ids == {"active-session"}
+
+
+def test_stopping_a_local_terminal_kills_its_windows_process_tree(monkeypatch):
+    monkeypatch.setattr(launcher, "IS_WINDOWS", True)
+
+    class RunningProcess:
+        pid = 4321
+
+        def __init__(self):
+            self.stopped = False
+
+        def poll(self):
+            return 0 if self.stopped else None
+
+        def wait(self, timeout=None):
+            assert self.stopped
+            return 0
+
+    process = RunningProcess()
+    commands = []
+
+    def fake_run(args, **kwargs):
+        commands.append((args, kwargs))
+        process.stopped = True
+
+    monkeypatch.setattr(launcher.subprocess, "run", fake_run)
+
+    assert launcher._terminate_process_tree(process) is True
+    assert commands[0][0] == ["taskkill.exe", "/PID", "4321", "/T", "/F"]
+    assert commands[0][1]["timeout"] == 5

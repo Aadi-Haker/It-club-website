@@ -31,7 +31,7 @@ jobs:
         run: pip-audit -r backend/requirements-dev.txt
 
       - name: Build API container image
-        run: docker build --tag itclub-api:ci backend
+        run: docker build --file backend/Dockerfile --tag itclub-api:ci .
 
   frontend:
     runs-on: ubuntu-latest

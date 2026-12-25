@@ -2,7 +2,8 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    SITE_ROOT=/app/site
 
 RUN groupadd --system app \
     && useradd --system --gid app --home-dir /app --no-create-home app
@@ -13,13 +14,17 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY requirements.txt ./requirements.txt
+COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY --chown=app:app app ./app
-COPY --chown=app:app alembic ./alembic
-COPY --chown=app:app alembic.ini ./alembic.ini
-COPY --chown=app:app scripts ./scripts
+COPY --chown=app:app backend/app ./app
+COPY --chown=app:app backend/alembic ./alembic
+COPY --chown=app:app backend/alembic.ini ./alembic.ini
+COPY --chown=app:app backend/scripts ./scripts
+COPY --chown=app:app index.html community.html code-runner.html events.html join.html programs.html projects.html results.html team.html terminal.html /app/site/
+COPY --chown=app:app code-runner.js styles.css script.js ghost-terminal.js /app/site/
+COPY --chown=app:app admin /app/site/admin
+COPY --chown=app:app assets /app/site/assets
 RUN mkdir -p /app/media && chown app:app /app/media
 
 USER app:app

@@ -5,8 +5,9 @@
   const closeButton = modal?.querySelector("[data-close-terminal]");
   const title = modal?.querySelector(".terminal-stage-header strong");
   const liveLabel = modal?.querySelector(".terminal-live");
+  const runtimeStatus = modal?.querySelector("#terminalRuntimeStatus");
 
-  if (!modal || !stage || !screen || !closeButton || !title) return;
+  if (!modal || !stage || !screen || !closeButton || !title || !runtimeStatus) return;
 
   const create = (tag, className, content) => {
     const element = document.createElement(tag);
@@ -15,17 +16,21 @@
     return element;
   };
 
-  title.textContent = "GHOST TERMINAL v4.2 // LOCAL PYTHON APP";
-  if (liveLabel) liveLabel.textContent = "● LOCAL DESKTOP APP";
-  stage.setAttribute("aria-label", "GHOST Terminal local Python launcher");
+  title.textContent = "GHOST TERMINAL // LOCAL BROWSER APP";
+  if (liveLabel) liveLabel.textContent = "● LOCAL BROWSER APP";
+  stage.setAttribute("aria-label", "GHOST Terminal browser app");
   screen.classList.add("ghost-screen");
-  screen.classList.add("ghost-launch-screen");
   screen.replaceChildren();
 
   const hud = create("div", "ghost-hud");
   hud.append(
-    create("span", "", "SESSION: GHOST-DEMO"),
-    create("span", "", "MODE: FICTIONAL / OFFLINE"),
+    create("span", "", "SESSION: LOCAL BROWSER"),
+    create("span", "", "MODE: CLIENT-SIDE / NO HOST ACCESS"),
+  );
+  const notice = create(
+    "p",
+    "ghost-notice",
+    "Browser-native port inspired by ghost_terminal_v2.py. This page runs its own local UI and built-in commands; it does not execute the Tkinter Python file, shell commands, or host actions.",
   );
   const soundButton = create("button", "ghost-sound", "SOUND: OFF");
   soundButton.type = "button";
@@ -34,12 +39,25 @@
 
   const layout = create("div", "ghost-layout");
   const logPanel = create("section", "ghost-panel ghost-log-panel");
-  const logTitle = create("div", "ghost-panel-title", "SIMULATION LOG · DISPLAY ONLY");
+  const logTitle = create("div", "ghost-panel-title", "LOCAL APP LOG · BUILT-IN COMMANDS");
   const log = create("div", "ghost-log");
   log.setAttribute("role", "log");
-  log.setAttribute("aria-label", "Fictional terminal simulation output");
+  log.setAttribute("aria-label", "Local browser terminal app output");
   log.setAttribute("aria-live", "off");
-  logPanel.append(logTitle, log);
+  const commandForm = create("form", "ghost-command-form");
+  const commandPrompt = create("label", "ghost-command-prompt", "guest@browser:~$");
+  commandPrompt.htmlFor = "ghostCommandInput";
+  const commandInput = create("input", "ghost-command-input");
+  commandInput.id = "ghostCommandInput";
+  commandInput.type = "text";
+  commandInput.autocomplete = "off";
+  commandInput.autocapitalize = "off";
+  commandInput.spellcheck = false;
+  commandInput.setAttribute("aria-label", "Enter a built-in terminal command");
+  const commandSubmit = create("button", "ghost-command-submit", "RUN");
+  commandSubmit.type = "submit";
+  commandForm.append(commandPrompt, commandInput, commandSubmit);
+  logPanel.append(logTitle, log, commandForm);
 
   const visuals = create("div", "ghost-visuals");
   const matrixPanel = create("section", "ghost-panel ghost-visual-panel");
@@ -57,31 +75,31 @@
   layout.append(logPanel, visuals);
 
   const footer = create("div", "ghost-footer");
-  const status = create("span", "ghost-status", "SIMULATION READY");
+  const status = create("span", "ghost-status", "BROWSER APP READY");
   const progressTrack = create("span", "ghost-progress");
-  progressTrack.setAttribute("aria-label", "Simulation progress");
+  progressTrack.setAttribute("aria-label", "Local app progress");
   const progressFill = create("span", "ghost-progress-fill");
   progressTrack.append(progressFill);
-  const help = create("span", "ghost-help", "0–9 PANELS · SPACE RESTART · M SOUND · ESC CLOSE");
+  const help = create("span", "ghost-help", "help · status · clear · restart · panel 0–9 · ESC CLOSE");
   footer.append(status, progressTrack, help);
-  screen.append(hud, layout, footer);
+  screen.append(hud, notice, layout, footer);
 
   const messages = [
-    ["[BOOT]", "Starting the fictional GHOST desktop simulation", "cyan"],
-    ["[LAB]", "Loading local-only visual components", "green"],
-    ["[DEMO]", "Synthetic lab node 127.0.0.1 · display only", "blue"],
-    ["[POLICY]", "Training scenario active · no system access", "purple"],
-    ["[STREAM]", "Generating fictional event data", "orange"],
-    ["[SAFETY]", "No network targets contacted · no credentials collected", "green"],
-    ["[AUDIT]", "Visual event recorded in this browser session", "pink"],
-    ["[READY]", "GHOST TERMINAL VISUAL SIMULATION", "cyan"],
+    ["[BOOT]", "Starting the GHOST browser app", "cyan"],
+    ["[UI]", "Initializing local canvas and command controls", "green"],
+    ["[SESSION]", "Browser-only session initialized", "blue"],
+    ["[POLICY]", "Built-in commands only · no host access", "purple"],
+    ["[RENDER]", "Updating local visual components", "orange"],
+    ["[SAFETY]", "No network targets or operating-system APIs are used", "green"],
+    ["[INPUT]", "Command input is limited to the built-in app controls", "pink"],
+    ["[READY]", "GHOST TERMINAL BROWSER APP READY", "cyan"],
   ];
   const steps = [
-    "INITIALIZING VISUALS",
-    "SYNTHETIC SCAN DEMO",
-    "POLICY CHECK DEMO",
-    "LOCAL EVENT STREAM",
-    "SIMULATION AUDIT",
+    "INITIALIZING UI",
+    "RENDERING CANVASES",
+    "CHECKING LOCAL CONTROLS",
+    "UPDATING APP STATE",
+    "REFRESHING VISUALS",
   ];
   const panels = [
     ["ESTABLISHING CONNECTION", "◉", "Fictional connection animation. No endpoint is contacted."],
@@ -109,9 +127,100 @@
   let audioContext = null;
   let previousOverflow = "";
   let returnFocus = null;
+  let sessionState = "closed";
+  let historyToken = null;
+  let historyTokenSequence = 0;
   let matrixDrops = [];
   let radarAngle = 0;
   let syntheticBlips = [];
+
+  const TERMINAL_HISTORY_KEY = "__itclubGhostTerminal";
+  const FOCUSABLE_SELECTOR = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function stripTerminalHistoryState(state) {
+    if (!state || typeof state !== "object" || !(TERMINAL_HISTORY_KEY in state)) return state;
+    const cleanState = { ...state };
+    delete cleanState[TERMINAL_HISTORY_KEY];
+    return Object.keys(cleanState).length ? cleanState : null;
+  }
+
+  if (window.history.state && typeof window.history.state === "object" && TERMINAL_HISTORY_KEY in window.history.state) {
+    window.history.replaceState(stripTerminalHistoryState(window.history.state), "", window.location.href);
+  }
+
+  function handleBeforeUnload(event) {
+    if (!open) return;
+    event.preventDefault();
+    event.returnValue = "";
+  }
+
+  function handleFocusIn(event) {
+    if (open && !modal.contains(event.target)) closeButton.focus();
+  }
+
+  function handlePopState(event) {
+    if (!open) {
+      if (event.state && typeof event.state === "object" && TERMINAL_HISTORY_KEY in event.state) {
+        window.history.replaceState(stripTerminalHistoryState(event.state), "", window.location.href);
+      }
+      return;
+    }
+    if (!event.state || event.state[TERMINAL_HISTORY_KEY] !== historyToken) close({ fromHistory: true });
+  }
+
+  function handleSessionKeydown(event) {
+    if (!open || event.isComposing) return;
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.target instanceof HTMLElement && (
+      event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)
+    )) return;
+    if (/^[0-9]$/.test(event.key)) {
+      event.preventDefault();
+      showPanel(Number(event.key));
+      return;
+    }
+    if (event.key === " ") {
+      event.preventDefault();
+      reset();
+      return;
+    }
+    if (event.key.toLowerCase() === "m") {
+      event.preventDefault();
+      toggleSound();
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const focusable = [...modal.querySelectorAll(FOCUSABLE_SELECTOR)].filter((element) => element.getClientRects().length > 0);
+    const first = focusable[0] || closeButton;
+    const last = focusable[focusable.length - 1] || closeButton;
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function attachSessionListeners() {
+    document.addEventListener("keydown", handleSessionKeydown, true);
+    document.addEventListener("focusin", handleFocusIn, true);
+    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+  }
+
+  function detachSessionListeners() {
+    document.removeEventListener("keydown", handleSessionKeydown, true);
+    document.removeEventListener("focusin", handleFocusIn, true);
+    window.removeEventListener("popstate", handlePopState);
+    window.removeEventListener("beforeunload", handleBeforeUnload);
+  }
 
   function tone(frequency = 440) {
     if (!soundEnabled) return;
@@ -136,8 +245,8 @@
     }
   }
 
-  function addLine() {
-    const [tag, message, color] = messages[lineIndex % messages.length];
+  function addLine(entry = null) {
+    const [tag, message, color] = entry || messages[lineIndex % messages.length];
     const row = create("div", `ghost-line ${color}`);
     const time = create("span", "ghost-time", `[${new Date().toLocaleTimeString()}]`);
     const label = create("b", "", tag);
@@ -148,6 +257,59 @@
     log.scrollTop = log.scrollHeight;
     lineIndex += 1;
     if (lineIndex % 4 === 0) tone(420 + (lineIndex % 3) * 90);
+  }
+
+  function startSession() {
+    sessionState = "running";
+    if (liveLabel) liveLabel.textContent = "● LOCAL BROWSER APP · RUNNING";
+    status.textContent = "LOCAL BROWSER APP RUNNING · BUILT-IN COMMANDS ONLY";
+    addLine();
+    lineTimer = window.setInterval(addLine, 1200);
+  }
+
+  function stopSession() {
+    window.clearInterval(lineTimer);
+    lineTimer = 0;
+    sessionState = "closed";
+  }
+
+  function writeCommandLine(tag, message, color = "green") {
+    addLine([tag, message, color]);
+  }
+
+  function runCommand(rawCommand) {
+    const raw = rawCommand.trim();
+    if (!raw) return;
+    writeCommandLine("[INPUT]", `guest@browser:~$ ${raw}`, "cyan");
+    const [command, ...args] = raw.toLowerCase().split(/\s+/);
+
+    if (command === "help" && args.length === 0) {
+      writeCommandLine("[HELP]", "help · list built-in commands");
+      writeCommandLine("[HELP]", "status · show local app status");
+      writeCommandLine("[HELP]", "clear · clear this log · restart · reset the app");
+      writeCommandLine("[HELP]", "panel 0–9 · open a local visual panel · exit · close app");
+    } else if (command === "status" && args.length === 0) {
+      writeCommandLine("[STATUS]", "ACTIVE · browser-only · no Python, shell, or network access", "cyan");
+    } else if (command === "clear" && args.length === 0) {
+      log.replaceChildren();
+      writeCommandLine("[CLEAR]", "Local app log cleared.");
+    } else if (command === "restart" && args.length === 0) {
+      reset();
+      writeCommandLine("[RESET]", "Local browser app restarted.");
+    } else if (command === "panel" && args.length === 1 && /^[0-9]$/.test(args[0])) {
+      showPanel(Number(args[0]));
+      writeCommandLine("[PANEL]", `Local visual panel ${args[0]} opened.`);
+    } else if (command === "dismiss" && args.length === 0) {
+      closeOverlay();
+      writeCommandLine("[PANEL]", "Local visual panel dismissed.");
+    } else if (command === "sound" && args.length === 0) {
+      toggleSound();
+      writeCommandLine("[AUDIO]", `Browser audio ${soundEnabled ? "enabled" : "disabled"}.`);
+    } else if (command === "exit" && args.length === 0) {
+      close();
+    } else {
+      writeCommandLine("[COMMAND]", "Unknown or invalid built-in command. Type help.", "orange");
+    }
   }
 
   function resizeCanvas(canvas, context) {
@@ -280,9 +442,9 @@
     if (!open) return;
     progress = Math.min(100, progress + 0.6 + Math.random() * 2.4);
     progressFill.style.width = `${progress}%`;
-    status.textContent = `> ${steps[stepIndex]} ... ${Math.floor(progress)}%`;
+    status.textContent = `LOCAL APP · ${steps[stepIndex]} ... ${Math.floor(progress)}%`;
     if (progress >= 100) {
-      log.append(create("div", "ghost-step-complete", `===== ${steps[stepIndex]}: DEMO COMPLETE =====`));
+      log.append(create("div", "ghost-step-complete", `===== ${steps[stepIndex]}: COMPLETE =====`));
       log.scrollTop = log.scrollHeight;
       progress = 0;
       stepIndex = (stepIndex + 1) % steps.length;
@@ -297,21 +459,7 @@
     progress = 0;
     progressFill.style.width = "0%";
     log.replaceChildren();
-    addLine();
-    status.textContent = "SIMULATION RESTARTED · OFFLINE VISUALS ONLY";
-  }
-
-  function showLaunchStatus(message, state = "") {
-    const card = create("section", "ghost-launch-card");
-    card.setAttribute("aria-live", "polite");
-    card.append(
-      create("h2", "", "Run the original Python program"),
-      create("p", "ghost-launch-note", "The unchanged Tkinter script opens in a separate desktop window. Its terminal activity is fictional display text; it does not scan networks, download files, or run attacks."),
-    );
-    const statusMessage = create("p", `ghost-launch-status${state ? ` ${state}` : ""}`, message);
-    card.append(statusMessage);
-    screen.replaceChildren(card);
-    return statusMessage;
+    status.textContent = "LOCAL BROWSER APP RESTARTED";
   }
 
   function start(event) {
@@ -320,52 +468,44 @@
     returnFocus = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const token = typeof window.crypto?.randomUUID === "function"
+      ? window.crypto.randomUUID()
+      : `${Date.now()}-${++historyTokenSequence}`;
+    historyToken = token;
+    const priorHistoryState = stripTerminalHistoryState(window.history.state);
+    const nextHistoryState = priorHistoryState && typeof priorHistoryState === "object"
+      ? { ...priorHistoryState, [TERMINAL_HISTORY_KEY]: token }
+      : { [TERMINAL_HISTORY_KEY]: token };
+    try {
+      window.history.pushState(nextHistoryState, "", window.location.href);
+    } catch {
+      historyToken = null;
+    }
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    closeButton.focus();
-
-    const statusMessage = showLaunchStatus("Checking local Python launcher…", "pending");
-    const localHosts = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
-    if (location.protocol !== "http:" || !localHosts.has(location.hostname.toLowerCase())) {
-      statusMessage.textContent = "This desktop launcher is available only when the website and API are running on this computer.";
-      statusMessage.classList.add("error");
-      return;
-    }
-
-    const apiOrigin = new URL(location.origin);
-    apiOrigin.port = "18000";
-    void fetch(`${apiOrigin.origin}/api/local/ghost-terminal`, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      credentials: "omit",
-    }).then(async (response) => {
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const messages = {
-          403: "Launch denied: the request must come from this computer and an allowed local website origin.",
-          404: "The native launcher is disabled outside local development.",
-          501: "The native Tkinter launcher is currently supported on Windows.",
-          503: "The local Python/Tkinter launcher is unavailable. Check the API terminal and Python installation.",
-        };
-        throw new Error(messages[response.status] || "The local launcher could not be started.");
-      }
-      statusMessage.textContent = result.status === "already_running"
-        ? "GHOST Terminal is already running in its desktop window."
-        : "GHOST Terminal started in a separate desktop window. Close it with Escape or its window controls.";
-      statusMessage.classList.remove("pending", "error");
-      statusMessage.classList.add("success");
-    }).catch((error) => {
-      statusMessage.textContent = error instanceof TypeError
-        ? "Could not reach FastAPI on 127.0.0.1:18000. Start the local API, then try again."
-        : error.message;
-      statusMessage.classList.remove("pending");
-      statusMessage.classList.add("error");
-    });
+    attachSessionListeners();
+    commandInput.focus();
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "off");
+    status.textContent = "LOCAL BROWSER APP RUNNING · BUILT-IN COMMANDS ONLY";
+    runtimeStatus.textContent = "● LOCAL BROWSER APP · ACTIVE";
+    lineIndex = 0;
+    stepIndex = 0;
+    progress = 0;
+    progressFill.style.width = "0%";
+    log.replaceChildren();
+    startSession();
+    progressTimer = window.setInterval(updateProgress, 100);
+    animationFrame = window.requestAnimationFrame(animate);
   }
 
-  function close() {
+  function close({ fromHistory = false } = {}) {
     if (!open) return;
     open = false;
+    const closingHistoryToken = historyToken;
+    historyToken = null;
+    detachSessionListeners();
+    stopSession();
     closeOverlay();
     window.clearInterval(lineTimer);
     window.clearInterval(progressTimer);
@@ -375,10 +515,14 @@
     animationFrame = 0;
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
+    runtimeStatus.textContent = "● LOCAL BROWSER APP · IDLE";
     document.body.style.overflow = previousOverflow;
     if (audioContext && audioContext.state !== "closed") void audioContext.suspend();
     returnFocus?.focus();
     returnFocus = null;
+    if (!fromHistory && closingHistoryToken && window.history.state?.[TERMINAL_HISTORY_KEY] === closingHistoryToken) {
+      window.history.back();
+    }
   }
 
   function toggleSound() {
@@ -388,16 +532,16 @@
     tone(560);
   }
 
+  commandForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const rawCommand = commandInput.value;
+    commandInput.value = "";
+    runCommand(rawCommand);
+    if (open) commandInput.focus();
+  });
   closeButton.addEventListener("click", close);
   modal.addEventListener("click", (event) => {
     if (event.target === modal) close();
   });
   document.querySelectorAll(".terminal-trigger").forEach((button) => button.addEventListener("click", start));
-  document.addEventListener("keydown", (event) => {
-    if (!open) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      close();
-    }
-  });
 })();

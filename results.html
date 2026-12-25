@@ -70,25 +70,18 @@
   <main>
     <section class="page-hero container">
       <h1>IT Club Selection Results</h1>
-      <p>Check your IT Club selection result using the same name, class, and section from your membership application.</p>
+      <p>Check your IT Club selection result using the private reference provided after your membership application.</p>
     </section>
 
     <section class="section container" aria-labelledby="selection-check-title">
       <div class="form-page-card selection-checker">
         <h2 id="selection-check-title">Check your selection</h2>
-        <p class="card-desc">Enter your details as provided in your membership application. Your result will appear here.</p>
+        <p class="card-desc">Enter the application reference you received after submitting your membership application. Keep it private.</p>
         <form class="modal-form" id="selectionCheckForm" novalidate>
-          <label for="selectionName">Name
-            <input id="selectionName" name="name" type="text" autocomplete="name" maxlength="160" required />
+          <label for="selectionReference">Application reference
+            <input id="selectionReference" name="reference" type="text" inputmode="text" autocomplete="off" minlength="12" maxlength="32" pattern="(?:[A-Fa-f0-9]{12}|[A-Fa-f0-9]{32})" aria-describedby="selectionReferenceHelp" required />
           </label>
-          <div class="form-row-2">
-            <label for="selectionClass">Class
-              <input id="selectionClass" name="class_name" type="text" maxlength="80" required />
-            </label>
-            <label for="selectionSection">Section
-              <input id="selectionSection" name="section" type="text" maxlength="80" required />
-            </label>
-          </div>
+          <p class="form-hint" id="selectionReferenceHelp">References are case-insensitive. Do not share your reference publicly.</p>
           <button type="submit" class="btn btn-gradient btn-lg full-width">Check Result</button>
         </form>
         <p class="selection-result" id="selectionResult" role="status" aria-live="polite" hidden></p>
